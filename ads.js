@@ -110,7 +110,8 @@
 
   // 4. Автозагрузка и инициализация VK Bridge
   const s = document.createElement('script');
-  s.src = 'https:' + 'https://unpkg.com';
+  s.src = 'https://unpkg' + '.com/@vkontakte/vk-bridge/dist/browser.min.js';
+
   s.onload = () => {
     if (window.vkBridge) {
       vkBridge.send('VKWebAppInit').then(() => { ready = true; }).catch(() => {});
