@@ -108,10 +108,13 @@
     startBtn.parentNode.insertBefore(b, startBtn);
   };
 
-  // 4. Инициализация VK Bridge (работает и в ВК, и в Одноклассниках)
-  if (window.vkBridge) {
-    vkBridge.send('VKWebAppInit')
-      .then(() => { ready = true; })
-      .catch(() => {});
-  }
+  // 4. Автозагрузка и инициализация VK Bridge
+  const s = document.createElement('script');
+  s.src = 'https:' + 'https://unpkg.com';
+  s.onload = () => {
+    if (window.vkBridge) {
+      vkBridge.send('VKWebAppInit').then(() => { ready = true; }).catch(() => {});
+    }
+  };
+  document.head.appendChild(s);
 })();
